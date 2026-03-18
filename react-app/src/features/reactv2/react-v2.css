@@ -1,0 +1,427 @@
+.reactv2-shell {
+  --content-max-width: 100%;
+  --dashboard-gap: 6px;
+  --dashboard-padding-x: 8px;
+  --dashboard-padding-bottom: 8px;
+  --overview-row-height: 248px;
+  --analytics-row-height: 226px;
+  --chart-card-padding: 8px;
+  --chart-card-min-height: 212px;
+  --chart-card-tall-height: 156px;
+  --chart-card-timeline-height: 212px;
+  --chart-title-size: 13px;
+  --chart-title-gap: 4px;
+  --chart-legend-gap: 8px;
+  --kpi-card-min-height: 76px;
+  --kpi-value-size: 19px;
+  --kpi-label-size: 9px;
+  --donut-center-size: 72px;
+  --donut-center-value-size: 17px;
+  --donut-center-label-size: 8px;
+  --workplace-card-height: 204px;
+  --workplace-visible-rows: 5;
+  --workplace-row-height: 24px;
+  --workplace-row-gap: 3px;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: linear-gradient(180deg, #edf4fc 0%, #e6eff9 100%);
+}
+
+.reactv2-shell .navbar-wrapper {
+  min-height: 70px;
+}
+
+.reactv2-shell .navbar-user .header-title {
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+.reactv2-shell .navbar-user .small {
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+.reactv2-shell .navbar {
+  margin-bottom: 0;
+}
+
+.reactv2-shell .dashboard-controls-shell {
+  display: flex;
+  min-width: 72px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  color: #e0e0e0;
+  text-decoration: none;
+}
+
+.reactv2-shell .dashboard-controls-shell:hover,
+.reactv2-shell .dashboard-controls-shell:focus {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.reactv2-shell .dashboard-controls-shell .title {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.reactv2-shell #change-font .change-font-label,
+.reactv2-shell #change-font .change-font-controls span {
+  color: #e0e0e0;
+}
+
+.reactv2-dashboard {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: calc(100vw - 12px);
+  margin: 0 auto;
+  min-height: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reactv2-dashboard .react-filters {
+  margin-bottom: 0;
+}
+
+.reactv2-dashboard .react-filters-shell {
+  padding: 4px 10px;
+}
+
+.reactv2-dashboard .react-filters.is-collapsed .react-filters-shell {
+  padding: 3px 10px;
+}
+
+.reactv2-dashboard .react-filters-shell__bar {
+  min-height: 30px;
+}
+
+.reactv2-dashboard .react-filters-shell__micro-summary,
+.reactv2-dashboard .react-filters-shell__meta {
+  min-height: 18px;
+  font-size: 9px;
+}
+
+.reactv2-dashboard .react-button {
+  min-height: 30px;
+  padding-inline: 12px;
+}
+
+.reactv2-main {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-height: 0;
+  grid-template-rows:
+    minmax(var(--overview-row-height), auto)
+    minmax(var(--analytics-row-height), 1.35fr)
+    minmax(var(--workplace-card-height), 0.72fr);
+}
+
+.reactv2-main.is-filters-expanded {
+  grid-template-rows: none;
+}
+
+.reactv2-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+}
+
+.reactv2-row__item {
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.reactv2-row--overview .react-chart-card,
+.reactv2-row--overview .react-kpi-panel {
+  height: var(--overview-row-height);
+  min-height: var(--overview-row-height);
+}
+
+.reactv2-row--analytics,
+.reactv2-row--workplaces {
+  min-height: 0;
+}
+
+.reactv2-row--workplaces {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.reactv2-row--overview .react-kpi-panel {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.reactv2-row--overview .react-kpi-grid {
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.reactv2-row--overview .react-kpi-card {
+  min-height: 0;
+}
+
+.reactv2-row--analytics .react-chart-card {
+  height: 100%;
+  min-height: var(--analytics-row-height);
+}
+
+.reactv2-row--workplaces .react-chart-card {
+  height: 100%;
+  min-height: var(--workplace-card-height);
+}
+
+.reactv2-shell .react-chart-card {
+  overflow: hidden;
+}
+
+.reactv2-shell .react-chart-card__header {
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.reactv2-shell .react-chart-card__subtitle {
+  display: none;
+}
+
+.reactv2-shell .react-chart-card__legend {
+  gap: 4px 8px;
+  margin-top: 4px;
+}
+
+.reactv2-shell .react-chart-card__legend-item {
+  font-size: 9px;
+}
+
+.reactv2-shell .react-overview-grid__item--workers .react-chart-card__body,
+.reactv2-shell .reactv2-row--overview .react-chart-card__body {
+  padding-inline: 2px;
+}
+
+.reactv2-loading {
+  display: grid;
+  gap: 6px;
+}
+
+.reactv2-loading__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.reactv2-loading__row--workplaces {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.reactv2-loading__row--overview {
+  min-height: var(--overview-row-height);
+}
+
+.reactv2-loading__block {
+  min-height: 188px;
+  border-radius: 6px;
+  border: 1px solid #d6e1ef;
+  background: linear-gradient(90deg, rgba(244, 248, 252, 0.9), rgba(232, 239, 247, 0.96), rgba(244, 248, 252, 0.9));
+  background-size: 200% 100%;
+  animation: reactv2-skeleton 1.5s ease-in-out infinite;
+}
+
+.reactv2-loading__row--overview .reactv2-loading__block {
+  min-height: var(--overview-row-height);
+}
+
+.reactv2-loading__row:not(.reactv2-loading__row--overview) .reactv2-loading__block {
+  min-height: 184px;
+}
+
+@keyframes reactv2-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (min-width: 1800px) and (min-height: 920px) {
+  .reactv2-shell {
+    --dashboard-gap: 8px;
+    --dashboard-padding-x: 10px;
+    --overview-row-height: 262px;
+    --analytics-row-height: 238px;
+    --chart-card-min-height: 226px;
+    --chart-card-timeline-height: 226px;
+    --kpi-card-min-height: 80px;
+    --kpi-value-size: 20px;
+    --workplace-card-height: 214px;
+    --workplace-row-height: 25px;
+    --workplace-visible-rows: 5;
+  }
+
+  .reactv2-dashboard {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .reactv2-row,
+  .reactv2-main,
+  .reactv2-loading,
+  .reactv2-loading__row {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 1520px), (max-height: 860px) {
+  .reactv2-shell {
+    --dashboard-gap: 5px;
+    --dashboard-padding-x: 6px;
+    --dashboard-padding-bottom: 6px;
+    --overview-row-height: 222px;
+    --analytics-row-height: 202px;
+    --chart-card-padding: 7px;
+    --chart-card-min-height: 202px;
+    --chart-card-timeline-height: 202px;
+    --chart-title-size: 12px;
+    --chart-legend-gap: 6px;
+    --kpi-card-min-height: 68px;
+    --kpi-value-size: 17px;
+    --kpi-label-size: 8px;
+    --donut-center-size: 66px;
+    --donut-center-value-size: 16px;
+    --workplace-card-height: 188px;
+    --workplace-visible-rows: 5;
+    --workplace-row-height: 21px;
+    --workplace-row-gap: 2px;
+  }
+
+  .reactv2-shell .navbar-wrapper {
+    min-height: 64px;
+  }
+
+  .reactv2-shell .navbar-user .header-title {
+    font-size: 17px;
+  }
+
+  .reactv2-shell .navbar-user .small {
+    font-size: 10px;
+  }
+
+  .reactv2-dashboard {
+    padding: 6px;
+    gap: 5px;
+  }
+
+  .reactv2-dashboard .react-filters-shell {
+    padding: 3px 8px;
+  }
+
+  .reactv2-dashboard .react-filters.is-collapsed .react-filters-shell {
+    padding: 2px 8px;
+  }
+
+  .reactv2-dashboard .react-filters-shell__bar {
+    min-height: 28px;
+  }
+
+  .reactv2-dashboard .react-button {
+    min-height: 28px;
+    padding-inline: 10px;
+  }
+
+  .reactv2-row,
+  .reactv2-main,
+  .reactv2-loading,
+  .reactv2-loading__row {
+    gap: 5px;
+  }
+
+  .reactv2-shell .react-chart-card__header {
+    margin-bottom: 3px;
+  }
+
+  .reactv2-shell .react-chart-card__legend {
+    margin-top: 3px;
+    gap: 3px 6px;
+  }
+
+  .reactv2-shell .react-chart-card__legend-item {
+    font-size: 8px;
+  }
+}
+
+@media (max-height: 760px) {
+  .reactv2-shell {
+    --overview-row-height: 206px;
+    --analytics-row-height: 186px;
+    --chart-card-min-height: 186px;
+    --chart-card-timeline-height: 186px;
+    --workplace-card-height: 174px;
+    --kpi-card-min-height: 62px;
+    --workplace-visible-rows: 5;
+    --workplace-row-height: 19px;
+  }
+
+  .reactv2-shell .navbar-wrapper {
+    min-height: 58px;
+  }
+
+  .reactv2-shell .navbar-user .header-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .reactv2-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reactv2-row--overview .reactv2-row__item:last-child,
+  .reactv2-row--analytics .reactv2-row__item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .reactv2-loading__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .reactv2-main {
+    grid-template-rows: none;
+  }
+
+  .reactv2-dashboard {
+    padding: 6px;
+  }
+
+  .reactv2-row,
+  .reactv2-loading__row {
+    grid-template-columns: 1fr;
+  }
+
+  .reactv2-row--overview .react-chart-card,
+  .reactv2-row--overview .react-kpi-panel,
+  .reactv2-row--analytics .react-chart-card,
+  .reactv2-row--workplaces .react-chart-card {
+    height: auto;
+    min-height: 240px;
+  }
+}
